@@ -1,24 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gianmarcomarzotto.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/"/>
+  </url>
+  <url>
+    <loc>https://gianmarcomarzotto.com/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/"/>
   </url>
   <url>
     <loc>https://gianmarcomarzotto.com/coaching/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/coaching/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/coaching/"/>
+  </url>
+  <url>
+    <loc>https://gianmarcomarzotto.com/coaching/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/coaching/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/coaching/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/coaching/"/>
   </url>
   <url>
     <loc>https://gianmarcomarzotto.com/multiverse/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/multiverse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/multiverse/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/multiverse/"/>
+  </url>
+  <url>
+    <loc>https://gianmarcomarzotto.com/multiverse/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/multiverse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/multiverse/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/multiverse/"/>
+  </url>
+  <url>
+    <loc>https://gianmarcomarzotto.com/english-community/it/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/english-community/it/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/english-community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/english-community/"/>
   </url>
   <url>
     <loc>https://gianmarcomarzotto.com/english-community/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/english-community/it/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/english-community/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/english-community/"/>
   </url>
   <url>
     <loc>https://gianmarcomarzotto.com/horaizon/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/horaizon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/horaizon/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/horaizon/"/>
+  </url>
+  <url>
+    <loc>https://gianmarcomarzotto.com/horaizon/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://gianmarcomarzotto.com/horaizon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gianmarcomarzotto.com/horaizon/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gianmarcomarzotto.com/horaizon/"/>
   </url>
   <url>
     <loc>https://gianmarcomarzotto.com/currency/</loc>
