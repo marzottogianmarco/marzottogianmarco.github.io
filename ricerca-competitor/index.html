@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analisi competitor · Trading e finanza · Gianmarco Marzotto</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12100E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--ink:#12100E;--ink2:#1A1714;--ink3:#221E1A;--hair:#332C23;--bone:#F1ECE3;--bone-dim:#D2CABC;--taupe:#9C9482;--brass:#C8A96A;--brass-dim:#8C7645;--oxblood:#96574A;--good:#7FA37A;--maxw:1120px;--pad:clamp(1.25rem,5vw,2.5rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--ink);color:var(--bone);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--brass);text-decoration:none;border-bottom:1px solid var(--brass-dim)}
+a:hover{color:var(--bone);border-color:var(--bone)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(18,16,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+nav.top .wrap{display:flex;gap:1.25rem;align-items:center;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav.top .brand{font-family:'Fraunces',serif;font-size:1.05rem;color:var(--bone);border:0;margin-right:.5rem}
+nav.top a.l{font-size:.82rem;color:var(--taupe);border:0;letter-spacing:.02em}
+nav.top a.l:hover{color:var(--brass)}
+header.hero{padding:4.5rem 0 3rem;border-bottom:1px solid var(--hair)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1;margin:.8rem 0 1.2rem;max-width:20ch}
+h1 em{color:var(--brass);font-style:italic}
+.lead{font-size:1.15rem;color:var(--bone-dim);max-width:62ch}
+.meta{margin-top:1.4rem;font-size:.85rem;color:var(--taupe)}
+section{padding:4rem 0;border-bottom:1px solid var(--hair)}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.2;margin:.5rem 0 1rem}
+h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin:0 0 .6rem}
+h4{font-size:.78rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin:1.3rem 0 .4rem}
+p{margin:.6rem 0;max-width:72ch}
+.sub{color:var(--bone-dim);max-width:68ch}
+ul.clean{list-style:none;padding:0}
+ul.dots{padding-left:1.1rem;margin:.4rem 0}
+ul.dots li{margin:.3rem 0;max-width:70ch}
+ul.dots li::marker{color:var(--brass)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--ink2);border:1px solid var(--hair);border-radius:10px;padding:1.4rem}
+.card.accent{border-color:var(--brass-dim)}
+.kpi .n{font-family:'Fraunces',serif;font-size:2.1rem;line-height:1.1;color:var(--bone)}
+.kpi .n small{font-size:1rem;color:var(--taupe)}
+.kpi .l{font-size:.82rem;color:var(--taupe);margin-top:.3rem}
+.kpi.warn .n{color:var(--oxblood)}
+.kpi.ok .n{color:var(--good)}
+.find{counter-reset:f;list-style:none;padding:0}
+.find li{counter-increment:f;position:relative;padding:1rem 1rem 1rem 3.2rem;border-bottom:1px solid var(--hair);max-width:none}
+.find li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:1rem;font-family:'JetBrains Mono',monospace;color:var(--brass);font-size:.9rem}
+.find li b{color:var(--bone)}
+.chart-box{position:relative;height:340px;margin-top:1rem}
+.chart-box.tall{height:420px}
+.note{font-size:.8rem;color:var(--taupe);margin-top:.6rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.7rem .75rem;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe);font-weight:500;background:var(--ink2)}
+td.num{font-family:'JetBrains Mono',monospace;font-size:.85rem;white-space:nowrap}
+tr.me td{background:rgba(200,169,106,.07)}
+tr.me td:first-child{color:var(--brass);font-weight:600}
+.tscroll{overflow-x:auto;border:1px solid var(--hair);border-radius:10px}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .5rem;border-radius:4px;border:1px solid var(--hair);color:var(--taupe);margin-right:.3rem}
+.tag.b{color:var(--brass);border-color:var(--brass-dim)}
+.tag.r{color:#C98A7C;border-color:var(--oxblood)}
+.na{color:var(--taupe);font-style:italic}
+.comp{margin-top:1.5rem}
+.comp .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;align-items:baseline}
+.comp .head .big{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--taupe)}
+.verdict{margin-top:1rem;padding:1rem 1.1rem;border-left:3px solid var(--brass);background:rgba(200,169,106,.06);border-radius:0 8px 8px 0}
+.verdict b{color:var(--brass)}
+.idea{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;padding:1.1rem 0;border-bottom:1px solid var(--hair)}
+.idea .i{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--brass);line-height:1}
+.idea .t{font-weight:600;color:var(--bone)}
+.idea .ex{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--bone-dim);margin-top:.35rem}
+.rules li{padding:.55rem 0;border-bottom:1px dashed var(--hair);max-width:none}
+.rules li b{color:var(--brass)}
+svg text{font-family:'Instrument Sans',sans-serif}
+footer{padding:2.5rem 0 4rem;color:var(--taupe);font-size:.82rem}
+.src li{margin:.3rem 0;font-size:.86rem}
+@media (max-width:640px){.chart-box{height:300px}.chart-box.tall{height:380px}th,td{padding:.55rem}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+<span class="brand">Analisi competitor</span>
+<a class="l" href="#sintesi">Sintesi</a>
+<a class="l" href="#mappa">Mappa</a>
+<a class="l" href="#numeri">Numeri</a>
+<a class="l" href="#competitor">Competitor</a>
+<a class="l" href="#prezzi">Prezzi</a>
+<a class="l" href="#youtube">Il tuo YouTube</a>
+<a class="l" href="#idee">Idee video</a>
+<a class="l" href="#azioni">Cosa fare</a>
+<a class="l" href="#link">Link social</a>
+<a class="l" href="#fonti">Fonti</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Ricerca di mercato · Trading e finanza · 14 dicembre 2026</div>
+<h1>La live di trading gratuita è un <em>posto libero</em>. Il tuo limite è farti trovare.</h1>
+<p class="lead">Quattro competitor analizzati su contenuti, offerta, social e reputazione: Marco Casario, Investire.biz, Andrea Cimi e Alfonso Peccatiello. In più, una diagnosi del tuo canale YouTube con i dati di Studio e le idee per i prossimi video.</p>
+<p class="meta">Per Gianmarco e la social media manager · Numeri letti dai profili pubblici e da YouTube Studio il 14 dicembre 2026 · Pagina non indicizzata</p>
+</div></header>
+
+<main>
+
+<!-- SINTESI -->
+<section id="sintesi"><div class="wrap">
+<div class="eyebrow">01 · Sintesi</div>
+<h2>Cinque cose da sapere</h2>
+<div class="grid g4" style="margin:1.4rem 0 1.8rem">
+<div class="card kpi"><div class="n">557</div><div class="l">iscritti YouTube</div></div>
+<div class="card kpi"><div class="n">3.882</div><div class="l">follower Instagram, il tuo canale più grande</div></div>
+<div class="card kpi warn"><div class="n">2,6%</div><div class="l">clic sulle miniature (ultimi 28 giorni)</div></div>
+<div class="card kpi ok"><div class="n">4:01</div><div class="l">durata media di visione: chi entra resta</div></div>
+</div>
+<ol class="find clean">
+<li><b>Nessuno fa più live di trading gratuite.</b> Casario ha fermato le dirette di mercato da circa un anno e ora parla di stipendi, mutui e conti deposito. Investire.biz ha tolto le live da YouTube due anni fa e le vende. Le tue live sono su Discord, a pagamento: lo spazio pubblico è vuoto.</li>
+<li><b>Cimi ha abbandonato il pubblico italiano.</b> Il suo canale italiano ha 129.000 iscritti e non pubblica da un anno. Cresce in inglese con le collaborazioni e guadagna con il software DeepCharts.</li>
+<li><b>Peccatiello cresce scrivendo, non con i video.</b> 467.300 follower su X e 112.797 su LinkedIn, ma solo 7.760 iscritti su YouTube: in inglese la macro in video è meno affollata di quanto sembri.</li>
+<li><b>Sul prezzo sei allineato, ma offri di più.</b> Trading Multiverse Essential costa 472 € l'anno (pagamento trimestrale), tra The Macro Compass (399 €) e MacroVerse di Casario (549 € in promozione). Solo tu includi live e community.</li>
+<li><b>I tuoi video non sono noiosi: è la confezione che non fa cliccare.</b> Chi apre un video lo guarda in media 4 minuti, ma solo 2,6 persone su 100 cliccano la miniatura. I video personali fanno più del doppio di quelli di analisi.</li>
+</ol>
+</div></section>
+
+<!-- MAPPA -->
+<section id="mappa"><div class="wrap">
+<div class="eyebrow">02 · Mappa del mercato</div>
+<h2>Le live esistono solo a pagamento</h2>
+<p class="sub">Dove si posiziona ciascuno: cosa insegna (orizzontale) e in che formato (verticale). Le posizioni indicano la zona, non una misura.</p>
+<div class="card" style="margin-top:1.2rem;padding:1rem">
+<svg viewBox="0 0 760 470" role="img" aria-label="Mappa di posizionamento: nessuno fa live di trading gratuite" style="width:100%;height:auto">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C8A96A" stroke-opacity=".25" stroke-width="2"/></pattern></defs>
+<rect x="396" y="40" width="340" height="168" fill="#1A1714"/>
+<rect x="56" y="40" width="680" height="336" fill="none" stroke="#332C23"/>
+<line x1="396" y1="40" x2="396" y2="376" stroke="#332C23"/>
+<line x1="56" y1="208" x2="736" y2="208" stroke="#332C23"/>
+<text x="68" y="62" font-size="12" font-weight="600" fill="#9C9482">Investire, in diretta</text>
+<text x="408" y="62" font-size="12" font-weight="600" fill="#9C9482">Fare trading, in diretta</text>
+<text x="68" y="230" font-size="12" font-weight="600" fill="#9C9482">Ricerca per chi investe</text>
+<text x="408" y="230" font-size="12" font-weight="600" fill="#9C9482">Lezioni e strumenti per trader</text>
+<text x="226" y="132" text-anchor="middle" font-size="12" fill="#9C9482">nessuno</text>
+<!-- spazio libero -->
+<rect x="560" y="78" width="160" height="60" rx="8" fill="url(#hatch)" stroke="#C8A96A" stroke-dasharray="4 4"/>
+<text x="640" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#C8A96A">Live gratuita su YouTube</text>
+<text x="640" y="120" text-anchor="middle" font-size="11.5" fill="#D2CABC">nessuno: spazio libero</text>
+<!-- Gianmarco -->
+<circle cx="440" cy="110" r="9" fill="#C8A96A"/>
+<text x="456" y="108" font-size="13" font-weight="600" fill="#F1ECE3">Gianmarco</text>
+<text x="456" y="125" font-size="11.5" fill="#D2CABC">live su Discord,</text>
+<text x="456" y="140" font-size="11.5" fill="#D2CABC">a pagamento</text>
+<!-- Investire.biz -->
+<circle cx="440" cy="178" r="7" fill="#9C9482"/>
+<text x="456" y="176" font-size="13" font-weight="600" fill="#F1ECE3">Investire.biz</text>
+<text x="456" y="193" font-size="11.5" fill="#D2CABC">live e alert a pagamento</text>
+<!-- Casario -->
+<circle cx="130" cy="320" r="7" fill="#9C9482"/>
+<text x="144" y="318" font-size="13" font-weight="600" fill="#F1ECE3">Marco Casario</text>
+<text x="144" y="335" font-size="11.5" fill="#D2CABC">finanza personale, video</text>
+<!-- Peccatiello -->
+<circle cx="200" cy="262" r="7" fill="#9C9482"/>
+<text x="214" y="260" font-size="13" font-weight="600" fill="#F1ECE3">Alfonso Peccatiello</text>
+<text x="214" y="277" font-size="11.5" fill="#D2CABC">macro scritta, newsletter</text>
+<!-- Cimi -->
+<circle cx="690" cy="330" r="7" fill="#9C9482"/>
+<text x="676" y="328" text-anchor="end" font-size="13" font-weight="600" fill="#F1ECE3">Andrea Cimi</text>
+<text x="676" y="345" text-anchor="end" font-size="11.5" fill="#D2CABC">order flow, software</text>
+<!-- assi -->
+<text x="226" y="402" text-anchor="middle" font-size="12" fill="#9C9482">Risparmio e investimento</text>
+<text x="566" y="402" text-anchor="middle" font-size="12" fill="#9C9482">Trading attivo</text>
+<text x="34" y="124" text-anchor="middle" font-size="12" fill="#9C9482" transform="rotate(-90 34 124)">Live e community</text>
+<text x="34" y="292" text-anchor="middle" font-size="12" fill="#9C9482" transform="rotate(-90 34 292)">Video e ricerca</text>
+<text x="56" y="440" font-size="11.5" fill="#9C9482">In alto a destra stanno solo prodotti a pagamento. Una live gratuita su YouTube non la fa nessuno.</text>
+</svg>
+</div>
+</div></section>
+
+<!-- NUMERI -->
+<section id="numeri"><div class="wrap">
+<div class="eyebrow">03 · Numeri a confronto</div>
+<h2>Ognuno vince su un canale diverso</h2>
+<p class="sub">YouTube per Casario, Investire.biz e Cimi; X e LinkedIn per Peccatiello; Instagram per te. Scala logaritmica: ogni tacca vale dieci volte la precedente.</p>
+<div class="card" style="margin-top:1.2rem">
+<h3>Follower e iscritti per piattaforma</h3>
+<div class="chart-box tall"><canvas id="cAudience"></canvas></div>
+<p class="note">Cimi: canali in inglese (YouTube 252.000, Instagram 201.000); in italiano ha altri 129.000 iscritti YouTube e 39.900 follower Instagram. Casario: in più 69.000 iscritti al canale delle dirette.</p>
+</div>
+
+<div class="grid g2" style="margin-top:1rem">
+<div class="card">
+<h3>Visualizzazioni mediane per video</h3>
+<p class="note" style="margin-top:0">Ultimi 20-30 video pubblici di ciascun canale.</p>
+<div class="chart-box"><canvas id="cViews"></canvas></div>
+</div>
+<div class="card">
+<h3>Video lunghi a settimana</h3>
+<p class="note" style="margin-top:0">Ritmo recente sul canale YouTube principale.</p>
+<div class="chart-box"><canvas id="cRhythm"></canvas></div>
+</div>
+</div>
+
+<h3 style="margin-top:2.4rem">Tutti i numeri</h3>
+<div class="tscroll" style="margin-top:.8rem"><table>
+<thead><tr><th>Profilo</th><th>YouTube</th><th>Visualizzazioni mediane</th><th>Instagram</th><th>X</th><th>TikTok</th><th>Altro</th></tr></thead>
+<tbody>
+<tr class="me"><td>Gianmarco Marzotto</td><td class="num">557</td><td class="num">~195</td><td class="num">3.882</td><td class="num">210</td><td class="na">—</td><td>Substack, Discord</td></tr>
+<tr><td>Marco Casario</td><td class="num">324.000<br>+69.000 dirette</td><td class="num">~98.000</td><td class="num">181.000</td><td class="num">1.980<br><span class="na">fermo dal 2018</span></td><td class="num">70.600*</td><td>Telegram, app Quantaste</td></tr>
+<tr><td>Investire.biz</td><td class="num">86.600</td><td class="num">~13.500</td><td class="num">40.000</td><td class="num">983</td><td class="na">attivo, numeri non verificati</td><td>Portale, Telegram</td></tr>
+<tr><td>Andrea Cimi</td><td class="num">252.000 EN<br>129.000 IT (fermo)</td><td class="num">~88.000 EN</td><td class="num">201.000 EN<br>39.900 IT</td><td class="num">10.200</td><td class="num">37.700*</td><td>DeepCharts (75.500 su YouTube)</td></tr>
+<tr><td>Alfonso Peccatiello</td><td class="num">7.760</td><td class="na">quasi assente</td><td class="num">1.625</td><td class="num">467.300</td><td class="na">—</td><td>LinkedIn 112.797 · Substack 152.000+</td></tr>
+</tbody></table></div>
+<p class="note">* TikTok non si apre senza accesso: il numero viene da pagine pubbliche indicizzate e potrebbe non essere aggiornato.</p>
+</div></section>
+
+<!-- COMPETITOR -->
+<section id="competitor"><div class="wrap">
+<div class="eyebrow">04 · I competitor uno per uno</div>
+<h2>Cosa fanno, come guadagnano, cosa ti lasciano</h2>
+
+<article class="card comp">
+<div class="head"><h3>Marco Casario</h3><span class="big">YouTube 324.000 · Instagram 181.000</span></div>
+<span class="tag">Italiano</span><span class="tag">Finanza personale</span><span class="tag r">Live di mercato ferme</span>
+<h4>Contenuti</h4>
+<ul class="dots">
+<li>2-3 video a settimana di 11-31 minuti, mediana circa 98.000 visualizzazioni; picchi a 651.000 (classi sociali) e 647.000 (finanziare l'auto).</li>
+<li>Temi: stipendi, mutui, conti deposito, BTP, pensioni, tasse. Titoli con un calcolo promesso ("li calcoli così") e parole in maiuscolo.</li>
+<li>Canale EXTRA (69.000 iscritti): le dirette di mercato facevano 2.500-10.000 visualizzazioni e si sono fermate circa un anno fa.</li>
+</ul>
+<h4>Offerta e funnel</h4>
+<ul class="dots">
+<li>YouTube gratis → corsi gratuiti → <a href="https://community.marcocasario.com/" target="_blank" rel="noopener">MacroVerse</a> (159 €/trimestre o 549 €/anno, listino 799 €) → corsi fino a 2.500 €.</li>
+<li>App Quantaste, libro Hoepli, affiliazioni con Interactive Brokers e Scalable, Masterclass con XTB.</li>
+</ul>
+<h4>Social e reputazione</h4>
+<ul class="dots">
+<li>Instagram: spezzoni dei video con la fascia "Video completo su YouTube" e caroselli con un marchio fisso ("I tuoi soldi, spiegato semplice").</li>
+<li>Trustpilot 4,9 su 218 recensioni (97% a 5 stelle), ma le chiede attivamente ai clienti.</li>
+</ul>
+<div class="verdict"><b>Per te:</b> non è più un concorrente sulle live, ma resta il termine di paragone sul prezzo. La sua formula Instagram è replicabile da subito.</div>
+</article>
+
+<article class="card comp">
+<div class="head"><h3>Investire.biz</h3><span class="big">YouTube 86.600 · Instagram 40.000</span></div>
+<span class="tag">Italiano</span><span class="tag">Redazione multi-autore</span><span class="tag b">Concorrente più diretto</span>
+<h4>Contenuti</h4>
+<ul class="dots">
+<li>Circa 5 video a settimana, mediana circa 13.500 visualizzazioni. Formati: acquisti degli insider, trade aperti dal team, portafoglio XTB da 100.000 € aggiornato ogni mese, guide ai broker.</li>
+<li>Dirette su YouTube ferme da circa due anni.</li>
+</ul>
+<h4>Offerta e funnel</h4>
+<ul class="dots">
+<li>Gratis: corso "A Scuola di Trading" e Webinar del Lunedì. A pagamento: <b>Trading LIVE</b> quotidiana all'apertura USA, Scalping LIVE, Traders Club con alert su Telegram, corsi registrati. Prezzi non pubblici.</li>
+<li>Strumento proprio (Forecaster Terminal) e partner broker con articoli sponsorizzati (IG, XTB, Bybit, eToro e altri).</li>
+</ul>
+<h4>Social e reputazione</h4>
+<ul class="dots">
+<li>Instagram 40.000 follower e 1.171 post; X 983 follower con post da 15-30 visualizzazioni.</li>
+<li>Trustpilot 4,9 su 311 recensioni, senza inviti recenti: lodano corsi, supporto, live e community.</li>
+</ul>
+<div class="verdict"><b>Per te:</b> vende già quello che vendi tu, con più pubblico. I tuoi vantaggi: una persona sola invece di una redazione, prezzi visibili, e la possibilità di usare una live gratuita come porta d'ingresso, che loro hanno tolto.</div>
+</article>
+
+<article class="card comp">
+<div class="head"><h3>Andrea Cimi</h3><span class="big">YouTube 252.000 EN · Instagram 201.000 EN</span></div>
+<span class="tag">Inglese</span><span class="tag">Order flow e futures</span><span class="tag r">Canale italiano fermo</span>
+<h4>Contenuti</h4>
+<ul class="dots">
+<li>20 video negli ultimi 12 mesi, mediana circa 88.000 visualizzazioni. I due più visti (2 milioni e 999.000) sono collaborazioni con lo scalper Fabio Valentini.</li>
+<li>Tre registri: lezioni lunghe (order flow, GEX, opzioni), titoli provocatori, guadagni in cifre ("$4000 in 1h").</li>
+<li>Canale italiano: 129.000 iscritti, nessun video da un anno.</li>
+</ul>
+<h4>Offerta e funnel</h4>
+<ul class="dots">
+<li>Video gratis → World Class Edge (formazione diventata gratuita, con lista d'attesa) → DeepCharts in abbonamento: 99 $/mese o 891 $/anno.</li>
+</ul>
+<h4>Social e reputazione</h4>
+<ul class="dots">
+<li>Instagram inglese 201.000 follower con soli 66 post; X 10.200 follower.</li>
+<li>World Class Edge: Trustpilot 4,8 su 72 recensioni, nessuna risposta alle critiche. Una recensione negativa lamenta una "strategy call" non tenuta da Cimi.</li>
+</ul>
+<div class="verdict"><b>Per te:</b> in inglese si cresce con le collaborazioni, non con la frequenza. E in italiano ha lasciato 129.000 persone senza un riferimento.</div>
+</article>
+
+<article class="card comp">
+<div class="head"><h3>Alfonso Peccatiello</h3><span class="big">X 467.300 · LinkedIn 112.797 · Substack 152.000+</span></div>
+<span class="tag">Inglese</span><span class="tag">Macro istituzionale</span><span class="tag">Quasi assente su YouTube</span>
+<h4>Contenuti</h4>
+<ul class="dots">
+<li>Newsletter The Macro Compass e podcast The Macro Trading Floor (127 puntate, 4,8 stelle su 1.617 valutazioni). Ospite fisso dei podcast americani.</li>
+<li>YouTube: 7.760 iscritti e un solo video.</li>
+</ul>
+<h4>Offerta e funnel</h4>
+<ul class="dots">
+<li>Post su X e LinkedIn → newsletter gratuita → abbonamento annuale: 399 € o 1.249 €; livello Pro per istituzionali su richiesta. Nessun piano mensile.</li>
+</ul>
+<h4>Social e reputazione</h4>
+<ul class="dots">
+<li>Si regge sulle credenziali (ex responsabile di un portafoglio da 20 miliardi per ING Germany, oggi CIO di Palinuro Capital) più che sulle recensioni.</li>
+</ul>
+<div class="verdict"><b>Per te:</b> da lui copi la distribuzione in inglese (grafico + tre righe su X e LinkedIn → Substack) e il prezzo annuale. Lui non fa live né video: lì c'è spazio.</div>
+</article>
+</div></section>
+
+<!-- PREZZI -->
+<section id="prezzi"><div class="wrap">
+<div class="eyebrow">05 · Offerta e prezzi</div>
+<h2>Sei l'unico con live e community nell'abbonamento</h2>
+<div class="tscroll" style="margin-top:1.2rem"><table>
+<thead><tr><th>Profilo</th><th>Ingresso gratuito</th><th>Abbonamento (costo annuo)</th><th>Prodotto alto</th><th>Strumento proprio</th><th>Live e community</th></tr></thead>
+<tbody>
+<tr class="me"><td>Gianmarco Marzotto</td><td>Video YouTube, Discord gratuito</td><td class="num">Essential 472 € (trim.)<br>708 € (mensile)<br>Pro 796 € · VIP 1.596 €</td><td>Coaching 1:1 di 90 giorni</td><td>Horaizon (in sviluppo)</td><td>Live su Discord, community</td></tr>
+<tr><td>Marco Casario</td><td>Video, corsi gratuiti</td><td class="num">MacroVerse 549 €<br><span class="na">listino 799 €</span></td><td>Corsi fino a 2.500 €</td><td>Quantaste</td><td>Webinar trimestrale</td></tr>
+<tr><td>Investire.biz</td><td>Video, corso gratuito, webinar del lunedì</td><td class="na">Trading LIVE e Traders Club, prezzi non pubblici</td><td class="na">Corsi, prezzi non pubblici</td><td>Forecaster Terminal</td><td>Live a pagamento, club Telegram</td></tr>
+<tr><td>Andrea Cimi</td><td>Video, World Class Edge gratuita</td><td class="num">DeepCharts 891 $<br>(99 $/mese)</td><td class="na">Nessuno in vendita oggi</td><td>DeepCharts</td><td>Formazione dal vivo su WCE</td></tr>
+<tr><td>Alfonso Peccatiello</td><td>Post X/LinkedIn, newsletter</td><td class="num">399 €</td><td>1.249 €; Pro su richiesta</td><td class="na">—</td><td>Q&amp;A mensile su Zoom</td></tr>
+</tbody></table></div>
+<p class="note">Prezzi letti dalle pagine ufficiali a dicembre 2026. I tuoi annuali sono calcolati dai piani trimestrali (×4) e mensili (×12).</p>
+</div></section>
+
+<!-- YOUTUBE -->
+<section id="youtube"><div class="wrap">
+<div class="eyebrow">06 · Il tuo YouTube</div>
+<h2>Noiosi? No. Chi clicca resta. Il problema è che clicca in pochi.</h2>
+<p class="sub">Dati di YouTube Studio, ultimi 28 giorni, solo video lunghi. Chi apre un tuo video lo guarda in media 4 minuti su 6-14, e i migliori tengono il 62-66% delle persone dopo 30 secondi. Ma su 100 persone che vedono la miniatura ne cliccano meno di 3, e YouTube ti suggerisce poco accanto ad altri video.</p>
+<div class="grid g4" style="margin:1.4rem 0">
+<div class="card kpi"><div class="n">21.700</div><div class="l">impressioni delle miniature</div></div>
+<div class="card kpi warn"><div class="n">2,6%</div><div class="l">clic sulla miniatura</div></div>
+<div class="card kpi ok"><div class="n">4:01</div><div class="l">durata media di visione</div></div>
+<div class="card kpi ok"><div class="n">62-66%</div><div class="l">ancora presenti a 30 secondi (video migliori)</div></div>
+<div class="card kpi"><div class="n">180-300</div><div class="l">visualizzazioni tipiche nei primi 28 giorni</div></div>
+<div class="card kpi"><div class="n">+4</div><div class="l">iscritti in 28 giorni</div></div>
+<div class="card kpi"><div class="n">53%</div><div class="l">delle visualizzazioni totali arriva dagli Shorts</div></div>
+<div class="card kpi warn"><div class="n">6,6%</div><div class="l">delle visualizzazioni dai video consigliati</div></div>
+</div>
+<div class="grid g2">
+<div class="card">
+<h3>Media visualizzazioni per serie</h3>
+<p class="note" style="margin-top:0">Ultimi 30 video lunghi. Oro: video personali.</p>
+<div class="chart-box"><canvas id="cSeries"></canvas></div>
+</div>
+<div class="card">
+<h3>Da dove arrivano gli spettatori dei video</h3>
+<p class="note" style="margin-top:0">Quota delle visualizzazioni, ultimi 28 giorni.</p>
+<div class="chart-box"><canvas id="cTraffic"></canvas></div>
+</div>
+</div>
+<h3 style="margin-top:2.2rem">Cosa leggo nei dati</h3>
+<ul class="dots">
+<li><b>Le persone vengono per te, non per il grafico.</b> I video personali (Ciao come stai, Faccio cose, Il mio ultimo video) fanno in media circa 490 visualizzazioni; quelli di analisi circa 200. Il video sul ritorno da Dubai è a 1.200.</li>
+<li><b>Hai cinque serie in parallelo.</b> Analisi della settimana, Ciò che non ti dicono, Ciao come stai, Faccio cose, La finanza semplice: lo spettatore non capisce che appuntamento aspettarsi, e YouTube nemmeno.</li>
+<li><b>Titoli lunghi e tecnici.</b> "Orderflow, CVD, Fibonacci: senza il perché vi manca sempre un pezzo" parla a chi sa già tutto. Il nome della serie occupa spazio che servirebbe alla promessa.</li>
+<li><b>Le miniature si somigliano tutte.</b> Viso a mezzo busto e scritta gialla in ogni video: nel feed non si distingue un video dall'altro.</li>
+<li><b>Gli Shorts portano gente nuova (789 nuovi spettatori in 28 giorni contro 417 dei video), ma non la portano ai video lunghi:</b> solo il 17% di chi torna guarda entrambi i formati.</li>
+</ul>
+</div></section>
+
+<!-- IDEE -->
+<section id="idee"><div class="wrap">
+<div class="eyebrow">07 · Idee per i video</div>
+<h2>Dieci idee, partendo da ciò che già funziona</h2>
+<div class="grid g2" style="margin-top:1rem">
+<div>
+<div class="idea"><div class="i">1</div><div><div class="t">Una live gratuita a settimana su YouTube</div>Trenta minuti il lunedì: la tesi macro della settimana e il piano su 2-3 asset. È lo spazio che nessun competitor copre, e ogni live diventa 3-5 Shorts.<div class="ex">"The week in 30 minutes: Fed, gold, EURUSD"</div></div></div>
+<div class="idea"><div class="i">2</div><div><div class="t">Il mercato raccontato dalla tua vita</div>Unisci i due mondi: il formato personale è quello che funziona di più. Una decisione di vita letta come un trade.<div class="ex">"I left Dubai after 3 years. Here's the P&amp;L"</div></div></div>
+<div class="idea"><div class="i">3</div><div><div class="t">Il registro pubblico delle tesi</div>Ogni mese: cosa avevi previsto, cosa è successo, quanto hai sbagliato. Non l'ho visto fare dai quattro competitor, e risponde alla promessa "anche quando sbaglio".<div class="ex">"I was wrong on gold. Grading my November calls"</div></div></div>
+<div class="idea"><div class="i">4</div><div><div class="t">Un trade dall'inizio alla fine</div>Dall'idea macro all'uscita, con il grafico vero. È il video "Scadenze + macro su EURUSD" fatto diventare una serie fissa.<div class="ex">"One trade, start to finish: how a CPI print became a short"</div></div></div>
+<div class="idea"><div class="i">5</div><div><div class="t">Ospite in live</div>I due video più visti di Cimi sono collaborazioni. Un trader o un analista in target ogni mese, anche piccolo.<div class="ex">"Macro vs order flow: two traders, one chart"</div></div></div>
+</div>
+<div>
+<div class="idea"><div class="i">6</div><div><div class="t">Rispondere a un grande</div>Prendi una tesi molto discussa (un post di Peccatiello, un video virale) e dici se sei d'accordo, con i dati. Ti aggancia a un pubblico che esiste già.<div class="ex">"Is the dollar really dying? My answer to the macro crowd"</div></div></div>
+<div class="idea"><div class="i">7</div><div><div class="t">Costi veri del trading</div>"Iniziare a fare trading costa 3.000 € in 18 mesi" ha tenuto il 62% a 30 secondi. I numeri concreti sulla vita del trader incuriosiscono.<div class="ex">"What being a full-time trader actually costs per month"</div></div></div>
+<div class="idea"><div class="i">8</div><div><div class="t">Prima e dopo una notizia</div>Pubblicato il giorno dopo NFP, CPI o FOMC: cosa ti aspettavi e cosa ha fatto il mercato. Cavalca le ricerche del momento.<div class="ex">"NFP was bad. Why didn't the dollar fall?"</div></div></div>
+<div class="idea"><div class="i">9</div><div><div class="t">Recupero in pubblico</div>"Avrò recuperato le perdite?" come serie a puntate: crea attesa e fa tornare le persone.<div class="ex">"Month 1 of rebuilding my account in public"</div></div></div>
+<div class="idea"><div class="i">10</div><div><div class="t">Shorts che portano al video</div>Ogni Short chiude con una domanda a cui risponde il video lungo, e il video è collegato allo Short.<div class="ex">"Gold at 4,100: buy or wait? Full plan in the video"</div></div></div>
+</div>
+</div>
+
+<h3 style="margin-top:2.4rem">Regole di confezione</h3>
+<ul class="clean rules">
+<li><b>Titolo:</b> sotto i 60 caratteri, una sola promessa; il nome della serie va nella miniatura o nella descrizione, non nel titolo.</li>
+<li><b>Miniatura:</b> massimo 3-4 parole, che non ripetano il titolo. Un elemento che cambi da video a video (un grafico, un oggetto, un numero), non solo il viso.</li>
+<li><b>Serie:</b> due fisse (analisi settimanale + personale) e la live. Le altre diventano puntate occasionali.</li>
+<li><b>Primi 30 secondi:</b> funzionano già (62-66%). Tieni l'attacco diretto: risultato o domanda subito, presentazione dopo.</li>
+<li><b>Test:</b> usa il test delle miniature di YouTube su ogni video per 4 settimane e tieni quello che porta il clic sopra il 4%.</li>
+</ul>
+</div></section>
+
+<!-- AZIONI -->
+<section id="azioni"><div class="wrap">
+<div class="eyebrow">08 · Cosa fare</div>
+<h2>Sette mosse in ordine di impatto</h2>
+<ol class="find clean" style="margin-top:1rem">
+<li><b>Apri una live gratuita a settimana su YouTube.</b> Tieni le live su Discord per chi paga, ma porta fuori una live pubblica: è il posto che Casario e Investire.biz hanno lasciato.</li>
+<li><b>Non lasciare scoperto l'italiano.</b> Col passaggio all'inglese tieni almeno una live o un video italiano a settimana, o un secondo canale come fa Cimi.</li>
+<li><b>In inglese, distribuisci come Peccatiello.</b> Ogni giorno un grafico e tre righe su X e LinkedIn con il link al Substack. Oggi su X fai 17-56 visualizzazioni a post: nei primi 90 giorni conta la costanza.</li>
+<li><b>Instagram come ingresso alle live.</b> Spezzone della live con la fascia "Live completa su YouTube" e caroselli con un marchio fisso, come fa Casario.</li>
+<li><b>Prezzi a confronto nella pagina di vendita.</b> Essential sta tra The Macro Compass e MacroVerse ma include live e community: dillo. Valuta un piano annuale tra 399 e 549 €.</li>
+<li><b>Prove pubbliche di fiducia.</b> Casario ha 218 recensioni su Trustpilot, Investire.biz 311. Chiedile agli studenti del coaching e del VIP.</li>
+<li><b>Horaizon come continuazione del metodo.</b> Tre competitor su quattro hanno uno strumento proprio collegato alla formazione. Lancialo prima dentro Trading Multiverse.</li>
+</ol>
+<div class="card" style="margin-top:1.6rem">
+<h3>Cosa misurare nei prossimi 90 giorni</h3>
+<div class="grid g3" style="margin-top:.6rem">
+<div><b>YouTube</b><p class="note" style="margin-top:.2rem">clic sulle miniature (obiettivo sopra il 4%), spettatori medi della live gratuita, iscritti al mese</p></div>
+<div><b>Distribuzione</b><p class="note" style="margin-top:.2rem">iscritti Substack, visualizzazioni medie su X, visite dal profilo Instagram</p></div>
+<div><b>Vendite</b><p class="note" style="margin-top:.2rem">nuovi ingressi in Trading Multiverse per lingua, candidature al coaching</p></div>
+</div>
+</div>
+</div></section>
+
+<!-- LINK -->
+<section id="link"><div class="wrap">
+<div class="eyebrow">09 · Link social</div>
+<h2>Dove trovare ogni brand</h2>
+<p class="sub">Link presi dai siti ufficiali, dai canali YouTube e dai profili verificati. "Non trovato" vuol dire che il brand non lo collega da nessuna parte.</p>
+<div class="tscroll" style="margin-top:1.2rem"><table>
+<thead><tr><th>Nome brand</th><th>URL sito web</th><th>URL Instagram</th><th>URL TikTok</th><th>URL Facebook</th><th>URL Pinterest</th></tr></thead>
+<tbody>
+<tr><td>Marco Casario</td><td><a href="https://www.marcocasario.com/" target="_blank" rel="noopener">marcocasario.com</a></td><td><a href="https://www.instagram.com/marcocasario/" target="_blank" rel="noopener">instagram.com/marcocasario</a></td><td><a href="https://www.tiktok.com/@the10mintrader" target="_blank" rel="noopener">tiktok.com/@the10mintrader</a></td><td class="na">Non trovato</td><td class="na">Non trovato</td></tr>
+<tr><td>Investire.biz</td><td><a href="https://www.investire.biz/" target="_blank" rel="noopener">investire.biz</a></td><td><a href="https://www.instagram.com/investire.biz/" target="_blank" rel="noopener">instagram.com/investire.biz</a></td><td><a href="https://www.tiktok.com/@investire.biz_" target="_blank" rel="noopener">tiktok.com/@investire.biz_</a></td><td><a href="https://www.facebook.com/investire.biz" target="_blank" rel="noopener">facebook.com/investire.biz</a></td><td class="na">Non trovato</td></tr>
+<tr><td>Andrea Cimi</td><td><a href="https://www.andreacimi.com/" target="_blank" rel="noopener">andreacimi.com</a></td><td><a href="https://www.instagram.com/andreacimi.trading/" target="_blank" rel="noopener">instagram.com/andreacimi.trading</a><br><a href="https://www.instagram.com/andreacimi.ita/" target="_blank" rel="noopener">instagram.com/andreacimi.ita</a></td><td><a href="https://www.tiktok.com/@andrea.cimi" target="_blank" rel="noopener">tiktok.com/@andrea.cimi</a></td><td class="na">Non trovato</td><td class="na">Non trovato</td></tr>
+<tr><td>The Macro Compass (Alfonso Peccatiello)</td><td><a href="https://themacrocompass.org/" target="_blank" rel="noopener">themacrocompass.org</a></td><td><a href="https://www.instagram.com/macroalf/" target="_blank" rel="noopener">instagram.com/macroalf</a></td><td class="na">Non trovato</td><td class="na">Non trovato</td><td class="na">Non trovato</td></tr>
+</tbody></table></div>
+<p class="note">Altri canali utili: Casario su <a href="https://t.me/the10mintraderofficial" target="_blank" rel="noopener">Telegram</a>; Investire.biz su <a href="https://x.com/investire_biz" target="_blank" rel="noopener">X</a> e <a href="https://www.linkedin.com/company/investire-biz" target="_blank" rel="noopener">LinkedIn</a>; Cimi su <a href="https://x.com/AndreaCimi" target="_blank" rel="noopener">X</a>, <a href="https://www.deepcharts.com/" target="_blank" rel="noopener">DeepCharts</a> e <a href="https://www.worldclassedge.com/" target="_blank" rel="noopener">World Class Edge</a>; Peccatiello su <a href="https://x.com/MacroAlf" target="_blank" rel="noopener">X</a> e <a href="https://www.linkedin.com/in/alfonsopeccatiello/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+</div></section>
+
+<!-- FONTI -->
+<section id="fonti"><div class="wrap">
+<div class="eyebrow">10 · Fonti e limiti</div>
+<h2>Da dove vengono i numeri</h2>
+<p class="sub">YouTube, Instagram, X e LinkedIn letti direttamente dai profili il 14 dicembre 2026; i tuoi dati da YouTube Studio. Non verificati: TikTok (serve l'accesso), i prezzi di Investire.biz, i risultati di trading di tutti. Le recensioni Trustpilot non sono controllate dalla piattaforma.</p>
+<ul class="clean src" style="margin-top:1rem">
+<li>Casario: <a href="https://www.youtube.com/@MarcoCasario/videos" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.youtube.com/@marcocasarioExtra/streams" target="_blank" rel="noopener">EXTRA</a> · <a href="https://community.marcocasario.com/" target="_blank" rel="noopener">MacroVerse</a> · <a href="https://the-10min-trader.teachable.com/" target="_blank" rel="noopener">corsi</a> · <a href="https://uk.trustpilot.com/review/marcocasario.com" target="_blank" rel="noopener">Trustpilot</a></li>
+<li>Investire.biz: <a href="https://www.youtube.com/@InvestireBiz/videos" target="_blank" rel="noopener">YouTube</a> · <a href="https://academy.investire.biz/" target="_blank" rel="noopener">Academy</a> · <a href="https://www.trustpilot.com/review/investire.biz" target="_blank" rel="noopener">Trustpilot</a></li>
+<li>Cimi: <a href="https://www.youtube.com/@AndreaCimi/videos" target="_blank" rel="noopener">YouTube EN</a> · <a href="https://www.youtube.com/@StealthRetail/videos" target="_blank" rel="noopener">YouTube IT</a> · <a href="https://www.deepcharts.com/pricing/deepchart" target="_blank" rel="noopener">prezzi DeepCharts</a> · <a href="https://www.trustpilot.com/review/www.worldclassedge.com" target="_blank" rel="noopener">Trustpilot WCE</a></li>
+<li>Peccatiello: <a href="https://themacrocompass.substack.com/" target="_blank" rel="noopener">Substack</a> · <a href="https://themacrocompass.org/subscribe/" target="_blank" rel="noopener">abbonamenti</a> · <a href="https://podnews.net/podcast/i9zpt" target="_blank" rel="noopener">podcast</a></li>
+<li>Tu: <a href="https://www.youtube.com/@GianmarcoMarzotto/videos" target="_blank" rel="noopener">YouTube</a> · YouTube Studio (dati privati, ultimi 28 giorni)</li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Analisi preparata per Gianmarco Marzotto · dicembre 2026 · Uso interno</div></footer>
+
+<script>
+(function(){
+if(!window.Chart)return;
+const bone='#F1ECE3',taupe='#9C9482',hair='#332C23',brass='#C8A96A',oxblood='#96574A';
+Chart.defaults.color=taupe;Chart.defaults.font.family="'Instrument Sans',sans-serif";Chart.defaults.borderColor=hair;
+const it=n=>n==null?'—':n.toLocaleString('it-IT');
+const logAxis={type:'logarithmic',grid:{color:hair},ticks:{callback:v=>{const s=String(v);return /^(1|10|100|1000|10000|100000|1000000)$/.test(s)?(v>=1000?(v/1000).toLocaleString('it-IT')+'K':v):''}}};
+
+// Audience
+const brands=['Gianmarco','Casario','Investire.biz','Cimi (EN)','Peccatiello'];
+new Chart(document.getElementById('cAudience'),{type:'bar',data:{labels:brands,datasets:[
+{label:'YouTube',data:[557,324000,86600,252000,7760],backgroundColor:'#C8A96A'},
+{label:'Instagram',data:[3882,181000,40000,201000,1625],backgroundColor:'#96574A'},
+{label:'X',data:[210,1980,983,10200,467300],backgroundColor:'#D2CABC'},
+{label:'LinkedIn',data:[null,null,null,null,112797],backgroundColor:'#5E7A73'}]},
+options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{...logAxis,min:100,ticks:{...logAxis.ticks,maxRotation:0}},y:{grid:{display:false},ticks:{color:bone}}},plugins:{legend:{position:'top',labels:{boxWidth:12}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+it(c.raw)}}}}});
+
+// Views median
+new Chart(document.getElementById('cViews'),{type:'bar',data:{labels:['Gianmarco','Investire.biz','Cimi (EN)','Casario'],datasets:[{data:[195,13500,88000,98000],backgroundColor:[brass,taupe,taupe,taupe]}]},
+options:{maintainAspectRatio:false,scales:{y:{...logAxis,min:100},x:{grid:{display:false},ticks:{color:bone}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'circa '+it(c.raw)+' visualizzazioni'}}}}});
+
+// Rhythm
+new Chart(document.getElementById('cRhythm'),{type:'bar',data:{labels:['Investire.biz','Gianmarco','Casario','Cimi (EN)','Peccatiello'],datasets:[{data:[5,3.5,2.3,0.4,0],backgroundColor:[taupe,brass,taupe,taupe,taupe]}]},
+options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true,grid:{color:hair},title:{display:true,text:'video a settimana'}},x:{grid:{display:false},ticks:{color:bone}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'circa '+c.raw.toLocaleString('it-IT')+' a settimana'}}}}});
+
+// Series
+const series=[['Ciao come stai',542,1],['Il mio ultimo video',455,1],['Faccio cose',295,1],['Ciò che non ti dicono',234,0],['Analisi della settimana',179,0],["What they don't say (EN)",133,2],['La finanza semplice',102,0],['Weekly analysis (EN)',90,2]];
+new Chart(document.getElementById('cSeries'),{type:'bar',data:{labels:series.map(s=>s[0]),datasets:[{data:series.map(s=>s[1]),backgroundColor:series.map(s=>s[2]===1?brass:s[2]===2?'#5E7A73':taupe)}]},
+options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{beginAtZero:true,grid:{color:hair}},y:{grid:{display:false},ticks:{color:bone}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'media '+it(c.raw)+' visualizzazioni'}}}}});
+
+// Traffic
+const tr=[['Navigazione (home, iscrizioni)',63.1],['Esterna',9.4],['Video consigliati',6.6],['Diretta o sconosciuta',5.8],['Ricerca YouTube',5.7],['Altro',9.4]];
+new Chart(document.getElementById('cTraffic'),{type:'bar',data:{labels:tr.map(t=>t[0]),datasets:[{data:tr.map(t=>t[1]),backgroundColor:tr.map(t=>t[0]==='Video consigliati'||t[0]==='Ricerca YouTube'?oxblood:taupe)}]},
+options:{indexAxis:'y',maintainAspectRatio:false,scales:{x:{beginAtZero:true,max:70,grid:{color:hair},ticks:{callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:bone}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw.toLocaleString('it-IT')+'%'}}}}});
+})();
+</script>
+</body>
+</html>
