@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano social: YouTube, Instagram e X · Gianmarco Marzotto</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12100E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12100E;--ink2:#1A1714;--hair:#332C23;--bone:#F1ECE3;--bone-dim:#D2CABC;--taupe:#9C9482;--brass:#C8A96A;--brass-dim:#8C7645;--maxw:960px;--pad:clamp(1.25rem,5vw,2.5rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--ink);color:var(--bone);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brass);text-decoration:none;border-bottom:1px solid var(--brass-dim)}
+a:hover{color:var(--bone)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+nav.top{position:sticky;top:0;z-index:10;background:rgba(18,16,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+nav.top .wrap{display:flex;gap:1.1rem;align-items:center;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;max-width:1120px}
+nav.top .brand{font-family:'Fraunces',serif;color:var(--bone);border:0;margin-right:.4rem}
+nav.top a.l{font-size:.8rem;color:var(--taupe);border:0}
+nav.top a.l:hover{color:var(--brass)}
+header{padding:4rem 0 2.5rem;border-bottom:1px solid var(--hair)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;margin:.8rem 0 1rem}
+h1 em{color:var(--brass)}
+.lead{color:var(--bone-dim);font-size:1.1rem;max-width:62ch}
+.meta{margin-top:1.2rem;font-size:.85rem;color:var(--taupe)}
+section{padding:3rem 0;border-bottom:1px solid var(--hair)}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:1rem}
+p{margin:.7rem 0;max-width:72ch}
+strong{color:var(--bone);font-weight:600}
+ul,ol{margin:.6rem 0 .6rem 1.3rem}
+li{margin:.35rem 0;max-width:70ch}
+li::marker{color:var(--brass)}
+.tscroll{overflow-x:auto;border:1px solid var(--hair);border-radius:10px;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe);font-weight:500;background:var(--ink2)}
+tr:last-child td{border-bottom:0}
+.flow{display:grid;gap:.7rem;margin:1.2rem 0}
+.flow .row{display:grid;grid-template-columns:minmax(150px,1fr) 28px 2fr;gap:.6rem;align-items:stretch}
+.src,.out,.ph,.dest{border:1px solid var(--hair);border-radius:10px;padding:.8rem 1rem;background:var(--ink2)}
+.src b,.ph b{display:block;font-weight:600}
+.src span,.ph span{display:block;font-size:.82rem;color:var(--taupe)}
+.hi{border-color:var(--brass);background:rgba(200,169,106,.08)}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--taupe)}
+.out{font-size:.88rem;color:var(--bone-dim)}
+.dest{text-align:center;color:var(--bone-dim)}
+.dest b{color:var(--brass)}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1.2rem 0}
+.ph ul{margin:.6rem 0 .6rem 1.1rem;font-size:.88rem}
+.ph em{display:block;font-style:normal;font-size:.8rem;color:var(--brass);margin-top:.4rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.links a{border:1px solid var(--hair);border-radius:8px;padding:.45rem .8rem;font-size:.85rem}
+footer{padding:2.5rem 0 4rem;color:var(--taupe);font-size:.82rem}
+@media (max-width:640px){.flow .row{grid-template-columns:1fr}.arr{display:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="../desk/">Desk</a><a class="l" href="#in-una-pagina">In una pagina</a><a class="l" href="#dove-puoi-migliorare">Dove puoi migliorare</a><a class="l" href="#il-sistema">Il sistema</a><a class="l" href="#la-settimana-tipo">La settimana tipo</a><a class="l" href="#youtube-video-lunghi">YouTube</a><a class="l" href="#youtube-shorts">YouTube Shorts</a><a class="l" href="#instagram-post-e-reel">Instagram</a><a class="l" href="#instagram-stories-la-routine-quotidiana">Instagram Stories</a><a class="l" href="#x">X</a><a class="l" href="#chi-fa-cosa">Chi fa cosa</a><a class="l" href="#come-organizzarti">Come organizzarti</a><a class="l" href="#i-primi-90-giorni">I primi 90 giorni</a><a class="l" href="#obiettivi-e-numeri-da-guardare">Obiettivi e numeri da guardare</a><a class="l" href="#decisioni-da-prendere">Decisioni da prendere</a></div></nav>
+<header><div class="wrap">
+<div class="eyebrow">Piano social · da gennaio 2027</div>
+<h1>Un video a settimana, tanti Shorts, <em>la palestra su Instagram</em>.</h1>
+<p class="lead">Il piano operativo per YouTube, Instagram e X di Gianmarco Marzotto, costruito sulla ricerca competitor di dicembre 2026. Per Gianmarco e Muriel.</p>
+<p class="meta">Aggiornato al 14 dicembre 2026 · Pagina non indicizzata</p>
+<div class="links"><a href="../desk/">Desk del team</a><a href="../ricerca-competitor/">Ricerca competitor</a><a href="https://app.notion.com/p/4360b6a76c6b81c0a6b8d144651ad76e" target="_blank" rel="noopener">Bacheca Notion</a></div>
+</div></header>
+<main class="wrap">
+<section id="in-una-pagina"><h2>In una pagina</h2>
+<p>Il potenziale c'è e i numeri lo dicono: chi guarda un tuo video resta in media 4 minuti, e i video in cui parli di te fanno più del doppio degli altri. Quello che manca è un sistema più piccolo della tua ambizione, che regga anche nelle settimane in cui il mercato ti prende tutto.</p>
+<p>Il piano di settembre prevedeva circa quindici pubblicazioni a settimana. È troppo per chi fa trading a tempo pieno, ed è il motivo per cui ti senti disorganizzato: non è un tuo limite, è un piano che non si poteva tenere.</p>
+<p><strong>Questo piano si regge su tre cose:</strong></p>
+<ol>
+<li><strong>Un solo video lungo a settimana, il giovedì.</strong> Sempre con te al centro: una storia tua letta come un trade, o il registro delle tue tesi. Meglio uno curato che due fatti di fretta.</li>
+<li><strong>6-7 Shorts a settimana, ricavati dalle tue live su Discord.</strong> Le live restano riservate a Trading Multiverse; i loro momenti migliori diventano Shorts e reel che dicono "la live completa è in Multiverse". Non registri niente in più.</li>
+<li><strong>La palestra come pilastro fisso su Instagram:</strong> due reel a settimana e le Stories ogni giorno. È la disciplina che si vede, la stessa che chiedi nel trading.</li>
+</ol>
+<p>Tutto il resto lo ricava la social media manager da questo materiale: reel, caroselli, post su X.</p>
+<p><strong>Il tuo impegno:</strong> circa 6 ore a settimana. Un momento fisso di lavoro, la registrazione del mercoledì, più 20 minuti al giorno tra X e Stories e 5 minuti dopo ogni live per segnare i momenti migliori.</p>
+<p><strong>Lingue, da gennaio:</strong> tutto in inglese, Instagram compreso, per aprirti con calma a un pubblico internazionale. Discord e coaching restano anche in italiano.</p>
+</section><section id="dove-puoi-migliorare"><h2>Dove puoi migliorare</h2>
+<p>Il problema principale non è la qualità ma la distribuzione: i contenuti sono buoni per chi li trova, ma li trova poca gente. Ecco i sei punti, in ordine di peso, con i dati di YouTube Studio e dei profili al 14 dicembre.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Il dato</th>
+<th>Cosa cambia in questo piano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le miniature non fanno cliccare</td>
+<td>2,6 clic ogni 100 persone che vedono la miniatura</td>
+<td>Titoli corti, miniature con 3-4 parole, test di tre miniature su ogni video</td>
+</tr>
+<tr>
+<td>YouTube non ti suggerisce</td>
+<td>Solo il 6,6% delle visualizzazioni dai video consigliati</td>
+<td>Un solo video a settimana, sempre il giovedì: crea l'abitudine</td>
+</tr>
+<tr>
+<td>Troppe serie</td>
+<td>Cinque serie in parallelo in due mesi</td>
+<td>Un video lungo a settimana, un solo formato</td>
+</tr>
+<tr>
+<td>Le live non si vedono fuori da Discord</td>
+<td>Zero visualizzazioni live su YouTube negli ultimi 28 giorni</td>
+<td>I momenti migliori delle live diventano Shorts e reel, con il rimando a Multiverse</td>
+</tr>
+<tr>
+<td>Gli Shorts non portano ai video</td>
+<td>789 nuovi spettatori dagli Shorts, ma solo il 17% di chi torna guarda entrambi i formati</td>
+<td>Ogni Short collegato al suo video lungo</td>
+</tr>
+<tr>
+<td>X non cresce</td>
+<td>210 follower, post tra 17 e 56 visualizzazioni</td>
+<td>15 minuti al giorno di risposte ai grandi account, prima dei post propri</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cosa funziona già, e va protetto:</strong> la durata media di visione (4 minuti), i primi 30 secondi (fino al 66% resta), i video personali (circa 490 visualizzazioni di media contro circa 200) e Instagram, che con 3.882 follower è il tuo canale più grande.</p>
+</section><section id="il-sistema"><h2>Il sistema</h2>
+<div class="flow">
+<div class="row"><div class="src hi"><b>Live su Discord</b><span>lunedì, mercoledì, venerdì</span></div><div class="arr">→</div><div class="out">YouTube: 4-5 Shorts con rimando a Multiverse<br>Instagram: reel del martedì, carosello del venerdì<br>X: thread del lunedì</div></div>
+<div class="row"><div class="src hi"><b>Video della settimana</b><span>registrato il mercoledì</span></div><div class="arr">→</div><div class="out">YouTube: il video del giovedì e 1-2 Shorts<br>Stories: dietro le quinte della registrazione<br>X: un post con il messaggio del video</div></div>
+<div class="row"><div class="src"><b>Clip in palestra</b><span>col telefono, ogni giorno</span></div><div class="arr">→</div><div class="out">Instagram: reel del lunedì e del giovedì<br>Stories: 1-2 al giorno</div></div>
+<div class="row"><div class="src"><b>Analisi su Substack</b><span>il sabato</span></div><div class="arr">→</div><div class="out">X: thread del sabato<br>LinkedIn, se vuoi: gli stessi grafici</div></div>
+<div class="dest">Tutto porta a <b>Trading Multiverse e coaching</b> · Stories di vendita ogni 2 settimane</div>
+</div>
+<p>Tu registri una volta a settimana e fai le live su Discord che già fai (i riquadri evidenziati); giri le clip in palestra mentre ti alleni. Il resto viene da lì. Tutti i canali portano allo stesso posto: Trading Multiverse e il coaching.</p>
+</section><section id="la-settimana-tipo"><h2>La settimana tipo</h2>
+<p>Un solo momento fisso di registrazione, il mercoledì. Le live su Discord le fai già: dopo ognuna segni i 2-3 momenti migliori e il resto lo prepara la social media manager («SMM» nella tabella).</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Giorno</th>
+<th>Tu</th>
+<th>YouTube</th>
+<th>Instagram feed</th>
+<th>Stories</th>
+<th>X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lunedì</td>
+<td>Live Discord alle 13:45; segni i momenti migliori</td>
+<td>—</td>
+<td>Reel palestra</td>
+<td>Promemoria della live, link a Multiverse</td>
+<td>Thread "The week ahead" (SMM)</td>
+</tr>
+<tr>
+<td>Martedì</td>
+<td>15 minuti di risposte su X</td>
+<td>2 Shorts dalle live (SMM)</td>
+<td>Reel con la clip migliore della live (SMM)</td>
+<td>Box domande</td>
+<td>Grafico + tre righe</td>
+</tr>
+<tr>
+<td>Mercoledì</td>
+<td>Live Discord; registri il video della settimana</td>
+<td>1 Short (SMM)</td>
+<td>—</td>
+<td>Sondaggio sul mercato</td>
+<td>Grafico + tre righe</td>
+</tr>
+<tr>
+<td>Giovedì</td>
+<td>15 minuti di risposte su X</td>
+<td>Video lungo</td>
+<td>Reel palestra e mercato</td>
+<td>Dietro le quinte</td>
+<td>Il messaggio del video in tre righe</td>
+</tr>
+<tr>
+<td>Venerdì</td>
+<td>Live Discord; segni i momenti migliori</td>
+<td>2 Shorts (SMM)</td>
+<td>Carosello "La settimana in 5 grafici" (SMM)</td>
+<td>Com'è andata la settimana, errori compresi</td>
+<td>Grafico + tre righe</td>
+</tr>
+<tr>
+<td>Sabato</td>
+<td>Analisi settimanale su Substack</td>
+<td>1 Short dal video del giovedì (SMM)</td>
+<td>—</td>
+<td>Palestra e vita</td>
+<td>Thread dal Substack (SMM)</td>
+</tr>
+<tr>
+<td>Domenica</td>
+<td>30 minuti di pianificazione</td>
+<td>1 Short, se c'è materiale</td>
+<td>—</td>
+<td>Facoltative</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In totale ogni settimana:</strong> 1 video lungo, 6-7 Shorts, 4 post su Instagram, Stories tutti i giorni, un post al giorno su X più 2 thread. Tu registri una volta sola; il resto viene dalle live che fai già e dalle clip in palestra.</p>
+</section><section id="youtube-video-lunghi"><h2>YouTube: video lunghi</h2>
+<p>Un video lungo a settimana, il giovedì. Due o tre sarebbero troppi: i tuoi video fanno 180-300 visualizzazioni comunque, e il limite oggi è la confezione, non la quantità. Meglio un video su cui hai il tempo di curare titolo, miniatura e attacco.</p>
+<p><strong>Perché il video lungo resta, anche se punti sugli Shorts:</strong> negli ultimi 28 giorni gli Shorts hanno portato più spettatori nuovi (789 contro 417), ma zero iscritti; i video lunghi ne hanno portati 4. Gli Shorts fanno conoscere, il video lungo fa restare.</p>
+<p><strong>Cosa raccontare, sempre con te al centro:</strong></p>
+<ul>
+<li><strong>3 settimane su 4: una storia tua letta come un trade.</strong> Una decisione, un errore, un cambiamento, la palestra. Esempi: "I left Dubai after 3 years. Here's the P&amp;L", "What being a full-time trader actually costs per month".</li>
+<li><strong>1 settimana su 4: il mercato raccontato da dentro.</strong> Il registro pubblico delle tue tesi del mese (cosa avevi previsto, dove hai sbagliato) oppure un trade dall'inizio alla fine, con il grafico vero.</li>
+<li>Le serie di oggi (Analisi della settimana, Ciò che non ti dicono, Ciao come stai, Faccio cose, La finanza semplice) si chiudono. L'analisi settimanale vive già su Substack e nei thread su X.</li>
+<li>Una volta al mese, se trovi la persona giusta, un ospite nel video: i due video più visti di Cimi sono collaborazioni.</li>
+</ul>
+<p><strong>Regole di confezione:</strong></p>
+<ul>
+<li>Titolo sotto i 60 caratteri, una sola promessa. Il nome della serie non va nel titolo.</li>
+<li>Miniatura con 3-4 parole che non ripetono il titolo e un elemento che cambia ogni volta (un grafico, un oggetto, un numero), non solo il viso.</li>
+<li>Test delle miniature di YouTube con tre versioni su ogni video. Dopo 4 settimane tieni lo stile che porta il clic sopra il 4%.</li>
+<li>Attacco diretto nei primi 30 secondi, come già fai: risultato o domanda subito, presentazione dopo.</li>
+<li>Schermata finale verso il video della settimana prima.</li>
+</ul>
+</section><section id="youtube-shorts"><h2>YouTube Shorts</h2>
+<p>Gli Shorts diventano il tuo formato principale per farti scoprire: 6-7 a settimana, tutti ricavati da materiale che esiste già. Il loro lavoro è portare le persone al video lungo o in Multiverse.</p>
+<p><strong>Da dove vengono:</strong></p>
+<ul>
+<li><strong>4-5 dalle live su Discord.</strong> Dopo ogni live segni il minuto dei 2-3 momenti migliori; la social media manager li taglia. Solo tu e il grafico: mai nomi, messaggi o volti degli iscritti.</li>
+<li><strong>1-2 dal video del giovedì:</strong> la frase più forte, pubblicata sabato o domenica.</li>
+<li><strong>Ogni tanto uno nativo</strong>, quando hai qualcosa da dire subito (una notizia, un errore). Una volta ogni due settimane prova uno Short dalla palestra legato al trading.</li>
+</ul>
+<p><strong>Cosa dicono i tuoi dati.</strong> Gli Shorts con un fatto concreto o una tua decisione funzionano: "Ho deciso." 1.200 visualizzazioni, "NFPs alle porte!" 1.100, "GTA 6 o IPO Anthropic?" 777. Quelli con titolo generico e solo hashtag no: "LET'S GO!" 69, "FED CASH RATE" 65.</p>
+<p><strong>Tre formati che bastano:</strong></p>
+<ol>
+<li><strong>La frase forte della live:</strong> 20-35 secondi, il momento in cui dici cosa farai e perché. Chiusura: "La live completa è in Trading Multiverse".</li>
+<li><strong>Un grafico, un'idea:</strong> il grafico chiave della settimana con la tua voce sopra.</li>
+<li><strong>L'errore della settimana:</strong> cosa hai sbagliato e cosa hai imparato. È il più coerente con "niente screenshot di profitti".</li>
+</ol>
+<p><strong>Regole:</strong></p>
+<ul>
+<li>Il primo secondo dice già il tema: "Gold at 4,100. I'm not buying yet."</li>
+<li>Titolo con il fatto concreto, mai solo hashtag. Massimo 2-3 hashtag in descrizione.</li>
+<li>Ogni Short ha un solo rimando: o il video lungo (con la funzione "video correlato") o Multiverse, mai tutti e due.</li>
+<li>Sottotitoli sempre: molti guardano senza audio.</li>
+<li>Gli Shorts dalle live si pubblicano almeno un giorno dopo la live: chi è in Multiverse li ha visti prima.</li>
+</ul>
+</section><section id="instagram-post-e-reel"><h2>Instagram: post e reel</h2>
+<p>Instagram è il tuo canale più grande e quello dove le persone ti conoscono come persona. Quattro post a settimana, su due pilastri principali: la palestra e i mercati.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Pilastro</th>
+<th>Quanto spazio</th>
+<th>Formato</th>
+<th>Esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palestra e disciplina</td>
+<td>2 reel a settimana</td>
+<td>Lunedì: allenamento con una frase. Giovedì: palestra e mercato</td>
+<td>"Non forzo un massimale, non forzo un trade"</td>
+</tr>
+<tr>
+<td>Mercati</td>
+<td>2 post a settimana</td>
+<td>Martedì: reel dalla live. Venerdì: carosello</td>
+<td>"La settimana in 5 grafici"</td>
+</tr>
+<tr>
+<td>Vita e dietro le quinte</td>
+<td>Nelle Stories, ogni giorno</td>
+<td>Stories</td>
+<td>La giornata del trader, il rientro in Italia</td>
+</tr>
+<tr>
+<td>Offerta (Multiverse, coaching)</td>
+<td>Mai un post dedicato</td>
+<td>Una riga nella didascalia, le Stories ogni 2 settimane</td>
+<td>"Il piano completo l'ho spiegato in live su Discord"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Il reel "palestra e mercato" del giovedì</strong> è il formato che solo tu puoi fare. Mentre ti alleni, una regola che vale in tutti e due i posti:</p>
+<ul>
+<li>Il carico si aumenta poco alla volta, come la size dopo una serie di trade buoni.</li>
+<li>Il giorno di riposo fa parte dell'allenamento, come il giorno senza trade.</li>
+<li>Un esercizio fatto male ti fa male domani, come uno stop spostato.</li>
+<li>Il risultato si vede dopo mesi, non dopo una seduta.</li>
+</ul>
+<p><strong>Regole per tutti i post:</strong></p>
+<ul>
+<li>Il primo secondo del reel dice di cosa parla, con il testo a schermo.</li>
+<li>Tutto in inglese, testo a schermo e didascalie compresi: apre il profilo a un pubblico internazionale.</li>
+<li>Caroselli con un modello grafico fisso, sempre lo stesso: si riconoscono nel feed, come quelli di Casario.</li>
+<li>Quando c'è un ospite in live, post in collaborazione: esce su tutti e due i profili.</li>
+<li>Rispondi ai commenti nella prima ora dopo la pubblicazione.</li>
+<li>In evidenza: Inizia da qui, Live, Palestra, Errori, Multiverse, Coaching.</li>
+<li>L'account @the_trading_multiverse (289 follower) resta per gli annunci della community: ripubblica lì i caroselli, senza contenuti nuovi.</li>
+</ul>
+</section><section id="instagram-stories-la-routine-quotidiana"><h2>Instagram Stories: la routine quotidiana</h2>
+<p>Le Stories sono dove le persone si affezionano a te e dove nasce la fiducia che poi porta in Multiverse o al coaching. Non serve fare tanto: 3-5 Stories al giorno, sempre negli stessi tre momenti, circa 10 minuti in tutto.</p>
+<p><strong>Lo scheletro di ogni giorno:</strong></p>
+<ol>
+<li><strong>Mattina, il mercato (1 Story):</strong> il grafico o la notizia del giorno con una tua riga. "Oggi CPI alle 14:30. Io aspetto."</li>
+<li><strong>Palestra (1-2 Stories):</strong> un momento dell'allenamento, senza dover dire niente di intelligente. È la parte che ti rende riconoscibile.</li>
+<li><strong>Sera, l'interazione (1 Story):</strong> un adesivo che chiede qualcosa (sondaggio, domanda, quiz).</li>
+</ol>
+<p><strong>In più, a seconda del giorno:</strong></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Giorno</th>
+<th>Story in più</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lunedì</td>
+<td>Promemoria della live su Discord e link a Multiverse</td>
+</tr>
+<tr>
+<td>Martedì</td>
+<td>Box domande: rispondi il giorno dopo, anche a voce</td>
+</tr>
+<tr>
+<td>Mercoledì</td>
+<td>Sondaggio sul mercato: "Oro sopra o sotto 4.100 venerdì?"</td>
+</tr>
+<tr>
+<td>Giovedì</td>
+<td>Dietro le quinte della registrazione del video</td>
+</tr>
+<tr>
+<td>Venerdì</td>
+<td>Com'è andata la settimana, errori compresi; risultato del sondaggio</td>
+</tr>
+<tr>
+<td>Sabato e domenica</td>
+<td>Solo vita e palestra, nessun obbligo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ogni due settimane, la sequenza Multiverse (5-6 Stories di fila):</strong> un problema che senti spesso, cosa succede in Discord durante una live (schermate con i nomi coperti), una frase di un iscritto se ti autorizza, il link. Le altre settimane nessuna vendita: è quello che rende credibile quella sequenza.</p>
+<p><strong>Regole:</strong></p>
+<ul>
+<li>Faccia e voce almeno in una Story al giorno: le Stories solo con grafici si saltano.</li>
+<li>Testo grande e corto, in inglese.</li>
+<li>Rispondi ai messaggi che arrivano dalle Stories: sono le persone più vicine a comprare.</li>
+<li>Se una giornata salta, salta. Riparti il giorno dopo dallo scheletro, senza recuperare.</li>
+</ul>
+</section><section id="x"><h2>X</h2>
+<p>X è dove la macro in inglese si fa conoscere: Peccatiello ci ha 467.300 follower. Con 210 follower, i tuoi post oggi li vede quasi solo chi ti segue già. Per i primi mesi conta più rispondere bene agli altri che pubblicare tanto.</p>
+<p><strong>Ogni giorno, 20 minuti:</strong></p>
+<ul>
+<li><strong>15 minuti di risposte.</strong> Fai una lista di 10-15 account macro grandi, partendo da quelli che segui già (The Kobeissi Letter, Holger Zschaepitz) e da Peccatiello. Rispondi presto ai loro post con un dato o un grafico in più, non con un complimento. È così che un account piccolo viene visto.</li>
+<li><strong>5 minuti per il tuo post:</strong> un grafico e tre righe. Cosa vedi, cosa ne pensi, cosa faresti.</li>
+</ul>
+<p><strong>Due thread a settimana (li prepara la social media manager):</strong></p>
+<ul>
+<li>Lunedì: "The week ahead", 5-6 post con i 3 eventi della settimana e la tua tesi, dagli appunti della live su Discord. Nell'ultimo il link al video del giovedì precedente.</li>
+<li>Sabato: il riassunto della tua analisi su Substack, con il link nell'ultimo post.</li>
+</ul>
+<p><strong>Profilo:</strong></p>
+<ul>
+<li>Bio in inglese, una riga: chi sei e cosa trova chi ti segue. Link al Substack.</li>
+<li>In alto un thread fissato con il tuo lavoro migliore: il registro delle tesi o il trade raccontato dall'inizio alla fine.</li>
+</ul>
+<p><strong>LinkedIn, se vuoi:</strong> gli stessi grafici, 3 volte a settimana, sono il canale dove Peccatiello ha 112.797 follower. Non è una priorità dei primi 90 giorni.</p>
+</section><section id="chi-fa-cosa"><h2>Chi fa cosa</h2>
+<p>Tu porti le idee, la faccia e la voce; Muriel Di Mauro, la social media manager, trasforma, programma e misura. Muriel rivede anche, insieme a te, tutto il lavoro preparato con Claude prima che diventi definitivo. Se un compito non richiede la tua faccia o il tuo giudizio sul mercato, è suo.</p>
+<p><strong>Il tuo tempo, circa 6 ore a settimana:</strong></p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Cosa</th>
+<th>Quando</th>
+<th>Tempo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Segnare i momenti migliori delle live su Discord</td>
+<td>Dopo ogni live</td>
+<td>5 minuti, 15 a settimana</td>
+</tr>
+<tr>
+<td>Registrazione del video della settimana</td>
+<td>Mercoledì</td>
+<td>1 ora e mezza</td>
+</tr>
+<tr>
+<td>Risposte e post su X</td>
+<td>Ogni giorno</td>
+<td>20 minuti, 2 ore e 20 a settimana</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>Ogni giorno</td>
+<td>10 minuti, 1 ora e 10 a settimana</td>
+</tr>
+<tr>
+<td>Clip in palestra</td>
+<td>Durante l'allenamento</td>
+<td>Nessun tempo in più</td>
+</tr>
+<tr>
+<td>Approvare miniature, caroselli e thread</td>
+<td>Martedì e giovedì</td>
+<td>30 minuti</td>
+</tr>
+<tr>
+<td>Pianificazione</td>
+<td>Domenica</td>
+<td>30 minuti</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Muriel, social media manager:</strong></p>
+<ul>
+<li>Monta il video della settimana e prepara tre miniature per il test.</li>
+<li>Taglia dalle live su Discord 4-5 Shorts e il reel del martedì, più 1-2 Shorts dal video del giovedì.</li>
+<li>Monta i due reel della palestra dalle clip che le passi.</li>
+<li>Prepara il carosello del venerdì con il modello fisso e i due thread su X.</li>
+<li>Programma tutto e il primo lunedì del mese ti manda il report dei numeri.</li>
+</ul>
+<p><strong>Cosa le passi, e quando:</strong></p>
+<ul>
+<li>Dopo ogni live su Discord: la registrazione e il minuto dei 2-3 momenti migliori.</li>
+<li>Mercoledì sera: il file del video della settimana.</li>
+<li>Ogni giorno: le clip della palestra in una cartella condivisa.</li>
+<li>Domenica: il tema del video della settimana e i 3 eventi per il thread del lunedì.</li>
+</ul>
+</section><section id="come-organizzarti"><h2>Come organizzarti</h2>
+<p>L'organizzazione si regge su tre abitudini: 30 minuti la domenica, una bacheca condivisa e una settimana minima per quando le cose vanno storte.</p>
+<p><strong>La domenica, 30 minuti:</strong></p>
+<ul>
+<li>☐ Guarda il calendario economico e scegli i 3 eventi della settimana per la live su Discord e il thread del lunedì.</li>
+<li>☐ Scegli il tema del video della settimana: cosa ti è successo questa settimana che vale un video?</li>
+<li>☐ Scrivi titolo e 3 idee di miniatura del video.</li>
+<li>☐ Manda alla social media manager tema della live e tema del video.</li>
+<li>☐ Segna nel calendario la registrazione del mercoledì, come un appuntamento.</li>
+</ul>
+<p><strong>Una bacheca in Notion, condivisa con la social media manager.</strong> Sei colonne: Idea, Da registrare, In montaggio, In revisione, Programmato, Pubblicato. Ogni contenuto passa da In revisione: tu e Muriel lo approvate prima che venga programmato. Ogni contenuto è una scheda con data, piattaforma e link. Quando ti viene un'idea in palestra o durante una live, la scrivi subito in Idee dal telefono: è quello che ti toglie dalla testa la paura di dimenticarla.</p>
+<p><strong>La settimana minima.</strong> Quando il mercato o la vita ti prendono tutto, fai solo questo:</p>
+<ol>
+<li>Il video del giovedì, anche più corto.</li>
+<li>Lo scheletro delle Stories (mercato, palestra, interazione).</li>
+<li>I 15 minuti di risposte su X.</li>
+</ol>
+<p>Il resto lo pubblica comunque la social media manager con quello che ha. Una settimana minima non è una settimana persa: è quella che ti evita di ripartire da zero.</p>
+<p><strong>Il primo lunedì del mese, 60 minuti con Muriel:</strong></p>
+<ul>
+<li>I numeri della sezione obiettivi, confrontati con il mese prima.</li>
+<li>I 3 contenuti migliori e i 3 peggiori: cosa avevano di diverso?</li>
+<li>Una sola cosa da cambiare il mese dopo, non dieci.</li>
+</ul>
+</section><section id="i-primi-90-giorni"><h2>I primi 90 giorni</h2>
+<div class="road">
+<div class="ph hi"><b>1 · Partenza</b><span>settimane 1-4, gennaio</span><ul><li>Primo video in inglese</li><li>6-7 Shorts a settimana</li><li>Bacheca Notion con Muriel</li><li>Stories: lo scheletro quotidiano</li></ul><em>◆ 4 video su 4, Shorts ogni settimana</em></div>
+<div class="ph"><b>2 · Spinta</b><span>settimane 5-8, febbraio</span><ul><li>Primo ospite in un video</li><li>Post in collaborazione su Instagram</li><li>Carosello con modello fisso</li><li>Scelta la miniatura vincente</li></ul><em>◆ clic sopra il 3,5%</em></div>
+<div class="ph"><b>3 · Conversione</b><span>settimane 9-12, marzo</span><ul><li>Primo registro pubblico delle tesi</li><li>Horaizon dentro Multiverse</li><li>Stories di vendita rifinite</li><li>Revisione dei 90 giorni</li></ul><em>◆ obiettivi a 90 giorni</em></div>
+</div>
+<p>La prima fase ha un solo traguardo: non saltare nessun video del giovedì per quattro settimane. La crescita arriva nella seconda e nella terza fase, quando il sistema gira da solo. Sotto ogni fase, il traguardo per passare alla successiva.</p>
+</section><section id="obiettivi-e-numeri-da-guardare"><h2>Obiettivi e numeri da guardare</h2>
+<p>Sono obiettivi, non previsioni: servono a capire ogni mese se il sistema sta funzionando. Il primo da raggiungere è la costanza: 12 video lunghi su 12 settimane e almeno 5 Shorts a settimana.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Numero</th>
+<th>Oggi</th>
+<th>Obiettivo a 90 giorni</th>
+<th>Dove si guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clic sulle miniature</td>
+<td>2,6%</td>
+<td>Sopra il 4%</td>
+<td>YouTube Studio, Insight, Video</td>
+</tr>
+<tr>
+<td>Visualizzazioni tipiche di un video nei primi 28 giorni</td>
+<td>180-300</td>
+<td>500</td>
+<td>YouTube Studio, Insight</td>
+</tr>
+<tr>
+<td>Iscritti arrivati dagli Shorts</td>
+<td>0 negli ultimi 28 giorni</td>
+<td>Almeno 20 al mese</td>
+<td>YouTube Studio, Insight, Short</td>
+</tr>
+<tr>
+<td>Iscritti YouTube</td>
+<td>557</td>
+<td>1.000</td>
+<td>Canale</td>
+</tr>
+<tr>
+<td>Follower Instagram</td>
+<td>3.882</td>
+<td>5.000</td>
+<td>Profilo</td>
+</tr>
+<tr>
+<td>Follower X</td>
+<td>210</td>
+<td>1.000</td>
+<td>Profilo</td>
+</tr>
+<tr>
+<td>Iscritti Substack</td>
+<td>Da segnare il primo lunedì di gennaio</td>
+<td>+30%</td>
+<td>Substack, Dashboard</td>
+</tr>
+<tr>
+<td>Nuovi ingressi in Multiverse e candidature al coaching</td>
+<td>Da segnare il primo lunedì di gennaio</td>
+<td>In crescita ogni mese</td>
+<td>LaunchPass e modulo di candidatura</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se dopo 90 giorni i numeri dei social crescono ma gli ingressi in Multiverse no, il problema è nella pagina di vendita e nelle Stories di vendita, non nei contenuti.</p>
+</section><section id="decisioni-da-prendere"><h2>Decisioni da prendere</h2>
+<p>Cinque scelte per gennaio: tre sono già fatte, per le altre due c'è la mia proposta.</p>
+<ol>
+<li><strong>Lingua di Instagram: decisa.</strong> Inglese, come fai già, per aprirti con calma a un pubblico internazionale.</li>
+<li><strong>Live su YouTube: decisa.</strong> Niente live pubblica: i test erano andati male. Le live restano su Discord e i loro momenti migliori diventano Shorts e reel con il rimando a Multiverse.</li>
+<li><strong>La presenza italiana gratuita.</strong> Proposta: l'italiano resta su Discord e nel coaching, i social sono tutti in inglese. Se Muriel vede calare il pubblico italiano su Instagram, si valuta qualche contenuto in italiano.</li>
+<li><strong>Gli ospiti del primo trimestre.</strong> Servono tre nomi, uno al mese: trader o analisti in target, anche con un pubblico piccolo.</li>
+<li><strong>Dove vive la bacheca.</strong> Fatta: "Piano contenuti" in Notion, con le prime 4 settimane di gennaio (link qui sotto). Va condivisa con la social media manager.</li>
+</ol>
+<p>Bacheca: <a href="https://app.notion.com/p/4360b6a76c6b81c0a6b8d144651ad76e">Piano contenuti su Notion</a>. Due viste: Bacheca (per stato) e Calendario.</p></section>
+</main>
+<footer><div class="wrap">Gianmarco Marzotto · Piano social · Uso interno del team</div></footer>
+</body>
+</html>
